@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-CoManderoApplication<co-mandero>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.informaticonfig.spring.comandero.co_mandero.CoManderoApplication",
+            "projectName": "co-mandero",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
