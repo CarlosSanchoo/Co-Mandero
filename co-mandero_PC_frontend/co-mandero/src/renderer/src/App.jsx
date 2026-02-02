@@ -1,42 +1,55 @@
 import Versions from './components/Versions'
 import electronLogo from './assets/electron.svg'
+import './styles.css'
 import Home from "./Home";
+import Distribucion from './Distribucion';
 import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+
+
+
 
 function App() {
-  const ipcHandle = () => window.electron.ipcRenderer.send('ping')
+
+const ipcHandle = () => window.electron.ipcRenderer.send('ping')
+
+
+const [usuarios, setUsuarios] = useState([]);
+
+
+const obtenerMesas = () => {
+  fetch("/api/usuarios")
+  .then(res => res.json())
+  .then (data => setUsuarios(data))
+  .catch(err => console.log("Ha habido un error al recibir usuarios", err));
+};
+
+useEffect ( () => {
+ obtenerMesas();
+}, []);
+
 
   return (
-    <>
-      <img alt="logo" className="logo" src={electronLogo} />
-      <div className="creator">Powered by electron-vite</div>
-      <div className="text">
-        Build an Electron app with <span className="react">React</span>
-      </div>
-      <p className="tip">
-        Please try pressing <code>F12</code> to open the devTool
-      </p>
-      <div className="actions">
-        <div className="action">
-          <a href="https://electron-vite.org/" target="_blank" rel="noreferrer">
-            Documentation
-          </a>
-        </div>
-        <div className="action">
-          <a target="_blank" rel="noreferrer" onClick={ipcHandle}>
-            Send IPC
-          </a>
-        </div>
+    <main className="inicio">
         <div>
-            <Link to = "/home">
-              <button>
-                Home!
-              </button>
+          <h1 className="tituloInicio">Escoge un usuario</h1>
+        </div>      
+        <button style={{cursor: "pointer"}} onClick={obtenerMesas}>
+          <p>Refrescar</p>
+        </button>
+        
+
+        <div className="usuariosContainer">
+          {usuarios.map((usuario,index) =>(
+            <Link to="/Home">
+              <div key={index} className="mapeoUsuarios">
+                  <p className="nombreUsuarios">{usuario.nombre}</p>
+              </div>
             </Link>
+          ))}
         </div>
-      </div>
-      <Versions></Versions>
-    </>
+
+    </main>
   )
 }
 

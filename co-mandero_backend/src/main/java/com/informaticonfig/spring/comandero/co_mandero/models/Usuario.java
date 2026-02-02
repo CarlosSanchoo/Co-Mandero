@@ -9,11 +9,15 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "usuarios")
 public class Usuario {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id_Usuario;
     
     private String nombre;
+
+
+
 
     public Usuario(){}
     public Usuario (int id, String nombre){

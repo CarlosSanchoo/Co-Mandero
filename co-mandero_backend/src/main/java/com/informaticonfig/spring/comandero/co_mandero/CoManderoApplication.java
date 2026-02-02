@@ -10,5 +10,4 @@ public class CoManderoApplication {
 		SpringApplication.run(CoManderoApplication.class, args);
 	}
 	
-
 }

@@ -1,0 +1,267 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif
+}
+
+
+.inicio{
+  background-color: rgb(73, 73, 73);
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.tituloInicio{
+    color: white;
+}
+.usuariosContainer{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+.mapeoUsuarios{
+    border: 2px solid rgb(150, 150, 150);
+    width: 120px;
+    height: 120px;
+}
+.nombreUsuarios{
+    color: white;
+    text-align: center;
+}
+
+.terraza-titulo{
+  position: absolute;
+  left: 400px;
+}
+.terraza1-container{
+  display:flex;
+  position: absolute;
+  top: 100px;
+  flex-wrap: wrap;
+  flex-direction: row-reverse;
+  margin-left: 30px;
+  gap: 50px;
+  width: 1000px;
+}
+.mesas{
+  display: flex;
+  justify-content: center;
+  border: 2px solid white;
+  width: 80px;
+  height: 80px;
+}
+.mesas:hover{
+  cursor: pointer;
+}
+
+.texto-mesas{
+  font-size: 20px;
+}
+
+
+.terraza2-container{
+  display: grid;
+  position: absolute;
+  gap:50px;
+  top: 100px;
+  right: 320px;
+}
+
+.separador{
+  position: absolute;
+  top: 100px;
+  right: 450px;
+  height: 500px;
+  width: 20px;
+  border: 1px solid black;
+  background-color: #704d85;
+  list-style:
+}
+
+.foto-pat-bob{
+  z-index: 200;
+  width:200px;
+  height: 150px;
+  position: absolute;
+  top: 480px;
+  right: 250px;
+}
+
+.vitrina-container{
+  display: flex;
+  position: absolute;
+  width: 1000px;
+  top: 650px;
+  left: 200px;
+  gap: 50px;
+}
+
+.vitrina{
+  display: flex;
+  justify-content: center;
+  border: 2px solid white;
+  width: 150px;
+  height: 120px;
+}
+.vitrina:hover{
+  cursor: pointer;
+}
+.vitrina p{
+  position: absolute;
+  top:30px;
+  font-size: 20px;
+}
+
+.historial-container{
+  position: absolute;
+  top: 80px;
+  right: 5px;
+  background-color: rgba(0, 0, 74, 0.885);
+  width: 230px;
+  height: 600px;
+  color: white;
+  border: 1px solid white;
+  border-radius: 12px;
+}
+
+.titulo-historial{
+  padding: 5px;
+  text-align: center;
+  border-bottom: 1px solid white;
+  
+}
+
+.ajustes-container{
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  top: 685px;
+  right: 5px;
+  background-color: rgba(0, 0, 74, 0.885);
+  border: 1px solid white;
+  border-radius: 12px;
+  align-content: center;
+  justify-content: center;
+  text-align: center;
+}
+.ajustes-container:hover{
+  cursor: pointer;
+}
+
+.ajustes-titulo{
+  color: white;
+}
+.foto-ajustes{
+  height: 70px;
+  width: 70px;
+}
+
+@keyframes subirMenu{
+  from{
+    height: 0px;
+  }
+  to{
+    height: 400px;
+  }
+}
+
+.panelAjustes-container{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  animation: subirMenu 0.3s;
+  position: absolute;
+  left: 5%;
+  bottom: 0px;
+  width: 90%;
+  height: 400px;
+  background-color: rgb(0, 0, 74);
+  border:1px solid white;
+  border-radius: 5px;
+  z-index: 210;
+  padding-left: 20px;
+  padding-top: 20px;
+}
+
+.minimizar-container{
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 70px;
+  height: 50px;
+  border: 1px solid white;
+  border-radius: 5px;
+  color: white;
+  text-align: center;
+  cursor: pointer;
+}
+.minimizar-menos{
+  position: absolute;
+  top: 46%;
+  left: 25%;
+  background-color: white;
+  width: 50%;
+  height: 5px;
+}
+
+.añadirProducto-container{
+  border: 1px solid white;
+  border-radius: 5px;
+  color: white;
+  width: 130px;
+  height: 80px;
+  cursor: pointer;
+}
+
+.añadirProducto-texto{
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.panelAñadir-container{
+  position: absolute;
+  top: 200px;
+  left: 300px;
+  width: 400px;
+  height: 400px;
+  background-color: rgb(255, 235, 11);
+  border: 1px solid black;
+  border-radius: 15px;
+  z-index: 220;
+}
+
+.panelAñadir-container header{
+  text-align: center;
+  width: 100%;
+  height: 30px;
+  border-bottom: 2px solid black;
+  line-height: 30px;
+}
+
+.formulario{
+  position: absolute;
+  left: 20px;
+  height: 100%;
+}
+.campoFormularioAñadir{
+  margin-top: 10px;
+  left: 20px;
+}
+
+
+.botones-añadir-producto{
+  position: absolute;
+  left: 33%;
+  bottom: 50px;
+}
+.boton-añadir-producto{
+  height: 30px;
+  width: 70px;
+  border: 1px solid black;
+  border-radius: 5px;
+  margin-right: 15px;
+  cursor: pointer;
+}
